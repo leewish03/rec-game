@@ -86,7 +86,7 @@ function render(){
  SVG.querySelectorAll('[data-adj]').forEach(el=>{const v=st.adj[+el.dataset.adj]||0;el.textContent=(v>=0?'+':'')+v});
  const tot=[0,1,2,3,4].map(total),mx=Math.max(1,...tot),best=Math.max(...tot);
  SVG.querySelectorAll('.bar').forEach(b=>{const t=+b.dataset.bar,base=+b.dataset.base,maxh=+b.dataset.maxh,minh=+b.dataset.minh;const h=minh+Math.max(0,tot[t])/mx*(maxh-minh);
-  const r=b.querySelector('.bbody');r.setAttribute('y',base-h);r.setAttribute('height',h);const v=b.querySelector('.bval');v.textContent=tot[t];v.setAttribute('y',base-h+80);
+  const r=b.querySelector('.bbody');r.setAttribute('y',base-h);r.setAttribute('height',h);const v=b.querySelector('.bval');v.textContent=tot[t];const inside=h>=110;v.setAttribute('y',inside?base-h+80:base-h-12-0.36*(+v.getAttribute('font-size')));v.setAttribute('fill',inside?'#fff':COL[t]);
   const c=b.querySelector('.bcrown');if(c){c.setAttribute('y',base-h-150);c.style.visibility=(tot[t]===best&&best>0)?'visible':'hidden'}});
 }
 SVG.addEventListener('click',e=>{
