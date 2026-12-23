@@ -2,87 +2,124 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FD9F28">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#FFF8EC">
+<meta name="color-scheme" content="light">
 <title>골든벨 답안</title>
 <style>
 @font-face{font-family:'BMDOHYEON';src:url('../assets/fonts/BMDOHYEON.otf') format('opentype');font-display:swap}
+:root{
+  --bg:#FFF8EC;--ink:#2B2118;--ink-2:#5E5346;--line:#E8DCCB;--card:#fff;
+  --brand:#FD9F28;--brand-ink:#2B2118;--ok:#1F7A50;--ok-bg:#E3F5EC;--bad:#B3261E;--bad-bg:#FDE5E2;--warn:#B35A00;
+  --t1:#FD9F28;--t2:#FFCD4A;--t3:#5BBF95;--t4:#5DB8E8;--t5:#FF8A6B;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --pad:clamp(14px,4vw,24px);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#FFF8EC;color:#4A4A4A;font-family:'BMDOHYEON','Malgun Gothic',system-ui,sans-serif}
-body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 10px}
-h1{font-size:22px;margin:0;color:#FD9F28}
-#teamTag{border-radius:999px;padding:6px 14px;font-size:18px;min-width:64px;text-align:center;user-select:none}
-.net{font-size:13px;border-radius:999px;padding:4px 10px}
-.net.ok{background:#E3F5EC;color:#2E9E6B}.net.bad{background:#FDE5E2;color:#D2402F}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'BMDOHYEON','Malgun Gothic',system-ui,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--pad) env(safe-area-inset-bottom)}
+.wrap{width:100%;max-width:30rem;margin-inline:auto;flex:1;display:flex;flex-direction:column}
+header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:12px 0 8px}
+h1{font-size:20px;margin:0;color:var(--warn);white-space:nowrap}
+#teamTag{border-radius:999px;padding:6px 14px;font-size:18px;min-width:60px;text-align:center;user-select:none;-webkit-user-select:none;color:var(--brand-ink);background:var(--line)}
+.net{grid-column:1/-1;justify-self:start;font-size:13px;border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}
+.net::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.net.ok{background:var(--ok-bg);color:var(--ok)}.net.bad{background:var(--bad-bg);color:var(--bad)}
 main{flex:1;display:flex;flex-direction:column}
-.screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-bottom:16px}
 .screen[hidden]{display:none}
-.big{font-size:28px;text-align:center;margin:0}
-.sub{font-size:16px;text-align:center;color:#8A7F72;margin:0}
-.teams{display:grid;grid-template-columns:1fr;gap:12px}
-.teams button{height:72px;border:0;border-radius:22px;font:inherit;font-size:28px;color:#fff}
-.teams button:active{transform:scale(.97)}
-label{font-size:17px;display:block;margin:4px 0 6px}
-input{width:100%;height:58px;border:3px solid #E8DCCB;border-radius:16px;padding:0 14px;font:inherit;font-size:22px;background:#fff;color:#4A4A4A}
-input:focus{outline:none;border-color:#FD9F28}
-#send{height:68px;border:0;border-radius:20px;background:#FD9F28;color:#fff;font:inherit;font-size:26px;margin-top:6px}
+.big{font-size:28px;text-align:center;margin:0;line-height:1.25}
+.sub{font-size:16px;text-align:center;color:var(--ink-2);margin:0;line-height:1.4;overflow-wrap:anywhere}
+.teams{display:grid;grid-template-columns:1fr;gap:10px}
+button{font:inherit;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.teams button{min-height:60px;height:clamp(60px,10dvh,72px);border:0;border-radius:20px;font-size:28px;color:var(--brand-ink);transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}
+.teams button:active,#send:active{transform:scale(.97);filter:brightness(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#pickMsg{min-height:0;margin:0;text-align:center;font-size:16px;color:var(--bad);background:var(--bad-bg);border-radius:14px;padding:10px 12px;line-height:1.4}
+#pickMsg:empty{display:none}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qhead .big{text-align:left;font-size:26px}
+.clock{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#sec{font-size:44px;line-height:1;min-width:2ch;text-align:right}
+.clock small{font-size:18px;color:var(--ink-2)}
+.track{height:14px;background:#F1E6D6;border-radius:999px;overflow:hidden}
+#bar{height:100%;background:var(--t3);width:100%;transition:width .2s linear,background-color .3s}
+.screen.hurry .clock{color:var(--bad)}.screen.hurry #bar{background:var(--bad)}
+.screen.hurry #sec{animation:pulse 1s var(--ease-out) infinite}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1)}}
+label{font-size:17px;display:block;margin:6px 0 6px}
+input{width:100%;height:56px;border:3px solid var(--line);border-radius:16px;padding:0 14px;font:inherit;font-size:20px;background:var(--card);color:var(--ink);transition:border-color 120ms}
+input:focus{outline:none;border-color:var(--brand)}
+input:disabled{opacity:.6}
+.echo{font-size:14px;color:var(--ink-2);margin:4px 2px 0;line-height:1.35;overflow-wrap:anywhere;min-height:0}
+.echo:empty{display:none}
+#send{width:100%;min-height:62px;border:0;border-radius:20px;background:var(--brand);color:var(--brand-ink);font-size:24px;margin-top:10px;transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}
 #send:disabled{opacity:.6}
-.timer{display:flex;align-items:center;gap:12px}
-.track{flex:1;height:16px;background:#F1E6D6;border-radius:999px;overflow:hidden}
-#bar{height:100%;background:#5BBF95;width:100%;transition:width .2s linear}
-#sec{font-size:30px;min-width:48px;text-align:right}
-.sent{font-size:16px;text-align:center;color:#8A7F72;min-height:22px}
-.sent.on{color:#2E9E6B}.sent.bad{color:#D2402F}
+.sent{font-size:15px;text-align:center;color:var(--ink-2);min-height:20px;margin:0;line-height:1.4}
+.sent.on{color:var(--ok)}.sent.bad{color:var(--bad)}
 .dots::after{content:'';animation:d 1.2s steps(4) infinite}
 @keyframes d{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 .mark{font-size:44px;text-align:center;border-radius:24px;padding:22px}
-.mark.ok{background:#E3F5EC;color:#2E9E6B}.mark.no{background:#FDE5E2;color:#D2402F}.mark.wait{background:#F1E6D6;color:#8A7F72}
-#fatal{background:#FDE5E2;color:#D2402F;padding:12px;border-radius:12px;font-size:16px}
+.mark.ok{background:var(--ok-bg);color:var(--ok)}.mark.no{background:var(--bad-bg);color:var(--bad)}.mark.wait{background:#F1E6D6;color:var(--ink-2)}
+#fatal{background:var(--bad-bg);color:var(--bad);padding:12px;border-radius:12px;font-size:16px}
+.spin{width:44px;height:44px;margin:0 auto;border-radius:50%;border:5px solid var(--line);border-top-color:var(--brand);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-height:600px){.big{font-size:24px}.teams button{min-height:54px;height:54px;font-size:24px}#sec{font-size:36px}input{height:50px}#send{min-height:54px}}
+@media (min-width:700px) and (min-height:600px){.wrap{max-width:40rem}h1{font-size:24px}.big{font-size:34px}.qhead .big{font-size:32px}#sec{font-size:56px}label{font-size:20px}input{height:64px;font-size:24px}#send{min-height:72px;font-size:28px}.teams{grid-template-columns:1fr 1fr}.teams button:last-child{grid-column:1/-1}.sub,.sent{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.screen.hurry #sec,.spin{animation:none}.dots::after{animation:none;content:'...'}.teams button,#send{transition:none}}
+@media (hover:hover) and (pointer:fine){.teams button:hover,#send:hover{filter:brightness(1.04)}}
 </style>
 </head>
 <body>
-<header><h1>골든벨 답안</h1><span id="net" class="net bad">연결 중</span><span id="teamTag">조 선택</span></header>
-<div id="fatal" hidden></div>
+<div class="wrap">
+<header><h1>골든벨 답안</h1><span id="teamTag">조 선택</span><span id="net" class="net bad" role="status" aria-live="polite">연결 중</span></header>
+<div id="fatal" role="alert" hidden></div>
 <main>
   <section id="pick" class="screen" hidden>
     <p class="big">우리 조를 눌러 주세요</p>
     <p class="sub">조장 한 명만 들어와요</p>
-    <p id="pickMsg" class="sent bad"></p>
+    <p id="pickMsg" role="alert"></p>
     <div class="teams">
-      <button data-team="t1" style="background:#FD9F28">1조</button>
-      <button data-team="t2" style="background:#FFCD4A;color:#4A4A4A">2조</button>
-      <button data-team="t3" style="background:#5BBF95">3조</button>
-      <button data-team="t4" style="background:#5DB8E8">4조</button>
-      <button data-team="t5" style="background:#FF8A6B">5조</button>
+      <button data-team="t1" style="background:var(--t1)">1조</button>
+      <button data-team="t2" style="background:var(--t2)">2조</button>
+      <button data-team="t3" style="background:var(--t3)">3조</button>
+      <button data-team="t4" style="background:var(--t4)">4조</button>
+      <button data-team="t5" style="background:var(--t5)">5조</button>
     </div>
   </section>
   <section id="wait" class="screen" hidden>
+    <div class="spin" aria-hidden="true"></div>
     <p class="big">접속됨 ✓</p>
-    <p id="waitMsg" class="sub">문제를 기다려요</p>
+    <p id="waitMsg" class="sub" role="status" aria-live="polite">문제를 기다려요</p>
+    <p class="sub">문제가 열리면 이 화면이 자동으로 바뀌어요</p>
   </section>
   <section id="answer" class="screen" hidden>
-    <p id="qNum" class="big">1번 문제</p>
-    <div class="timer"><div class="track"><div id="bar"></div></div><span id="sec">30</span></div>
+    <div class="qhead"><p id="qNum" class="big">1번 문제</p><span class="clock" aria-label="남은 시간"><span id="sec">30</span><small>초</small></span></div>
+    <div class="track" aria-hidden="true"><div id="bar"></div></div>
     <form id="form" autocomplete="off">
       <label for="title">노래 제목</label>
-      <input id="title" maxlength="80" enterkeyhint="next" placeholder="노래 제목">
+      <input id="title" maxlength="80" enterkeyhint="next" placeholder="노래 제목" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p id="titleEcho" class="echo" aria-hidden="true"></p>
       <label for="artist">가수</label>
-      <input id="artist" maxlength="60" enterkeyhint="send" placeholder="가수">
-      <button id="send" type="submit" style="width:100%">제출</button>
+      <input id="artist" maxlength="60" enterkeyhint="send" placeholder="가수" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p id="artistEcho" class="echo" aria-hidden="true"></p>
+      <button id="send" type="submit">제출</button>
     </form>
-    <p id="sent" class="sent">적으면 바로 저장돼요. 시간이 끝나면 적힌 답이 그대로 제출돼요</p>
+    <p id="sent" class="sent" role="status" aria-live="polite">적으면 바로 저장돼요. 시간이 끝나면 적힌 답이 그대로 제출돼요</p>
   </section>
   <section id="locked" class="screen" hidden>
-    <p class="big"><span id="lockMsg">집계 중</span><span class="dots"></span></p>
+    <div class="spin" aria-hidden="true"></div>
+    <p class="big" role="status" aria-live="polite"><span id="lockMsg">집계 중</span><span class="dots" aria-hidden="true"></span></p>
     <p id="lockMine" class="sub"></p>
   </section>
   <section id="result" class="screen" hidden>
     <p id="resNum" class="big">결과</p>
     <p id="resMine" class="sub"></p>
-    <div id="resMark" class="mark wait">채점 중</div>
+    <div id="resMark" class="mark wait" role="status" aria-live="polite">채점 중</div>
   </section>
 </main>
+</div>
 <script type="module" src="./answer.js"></script>
 </body>
 </html>
