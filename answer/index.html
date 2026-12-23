@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FD9F28">
+<title>골든벨 답안</title>
+<style>
+@font-face{font-family:'BMDOHYEON';src:url('../assets/fonts/BMDOHYEON.otf') format('opentype');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#FFF8EC;color:#4A4A4A;font-family:'BMDOHYEON','Malgun Gothic',system-ui,sans-serif}
+body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 10px}
+h1{font-size:22px;margin:0;color:#FD9F28}
+#teamTag{border-radius:999px;padding:6px 14px;font-size:18px;min-width:64px;text-align:center;user-select:none}
+.net{font-size:13px;border-radius:999px;padding:4px 10px}
+.net.ok{background:#E3F5EC;color:#2E9E6B}.net.bad{background:#FDE5E2;color:#D2402F}
+main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.screen[hidden]{display:none}
+.big{font-size:28px;text-align:center;margin:0}
+.sub{font-size:16px;text-align:center;color:#8A7F72;margin:0}
+.teams{display:grid;grid-template-columns:1fr;gap:12px}
+.teams button{height:72px;border:0;border-radius:22px;font:inherit;font-size:28px;color:#fff}
+.teams button:active{transform:scale(.97)}
+label{font-size:17px;display:block;margin:4px 0 6px}
+input{width:100%;height:58px;border:3px solid #E8DCCB;border-radius:16px;padding:0 14px;font:inherit;font-size:22px;background:#fff;color:#4A4A4A}
+input:focus{outline:none;border-color:#FD9F28}
+#send{height:68px;border:0;border-radius:20px;background:#FD9F28;color:#fff;font:inherit;font-size:26px;margin-top:6px}
+#send:disabled{opacity:.6}
+.timer{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:16px;background:#F1E6D6;border-radius:999px;overflow:hidden}
+#bar{height:100%;background:#5BBF95;width:100%;transition:width .2s linear}
+#sec{font-size:30px;min-width:48px;text-align:right}
+.sent{font-size:16px;text-align:center;color:#8A7F72;min-height:22px}
+.sent.on{color:#2E9E6B}.sent.bad{color:#D2402F}
+.dots::after{content:'';animation:d 1.2s steps(4) infinite}
+@keyframes d{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.mark{font-size:44px;text-align:center;border-radius:24px;padding:22px}
+.mark.ok{background:#E3F5EC;color:#2E9E6B}.mark.no{background:#FDE5E2;color:#D2402F}.mark.wait{background:#F1E6D6;color:#8A7F72}
+#fatal{background:#FDE5E2;color:#D2402F;padding:12px;border-radius:12px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1>골든벨 답안</h1><span id="net" class="net bad">연결 중</span><span id="teamTag">조 선택</span></header>
+<div id="fatal" hidden></div>
+<main>
+  <section id="pick" class="screen" hidden>
+    <p class="big">우리 조를 눌러 주세요</p>
+    <p class="sub">조장 한 명만 들어와요</p>
+    <p id="pickMsg" class="sent bad"></p>
+    <div class="teams">
+      <button data-team="t1" style="background:#FD9F28">1조</button>
+      <button data-team="t2" style="background:#FFCD4A;color:#4A4A4A">2조</button>
+      <button data-team="t3" style="background:#5BBF95">3조</button>
+      <button data-team="t4" style="background:#5DB8E8">4조</button>
+      <button data-team="t5" style="background:#FF8A6B">5조</button>
+    </div>
+  </section>
+  <section id="wait" class="screen" hidden>
+    <p class="big">접속됨 ✓</p>
+    <p id="waitMsg" class="sub">문제를 기다려요</p>
+  </section>
+  <section id="answer" class="screen" hidden>
+    <p id="qNum" class="big">1번 문제</p>
+    <div class="timer"><div class="track"><div id="bar"></div></div><span id="sec">30</span></div>
+    <form id="form" autocomplete="off">
+      <label for="title">노래 제목</label>
+      <input id="title" maxlength="80" enterkeyhint="next" placeholder="노래 제목">
+      <label for="artist">가수</label>
+      <input id="artist" maxlength="60" enterkeyhint="send" placeholder="가수">
+      <button id="send" type="submit" style="width:100%">제출</button>
+    </form>
+    <p id="sent" class="sent">적으면 바로 저장돼요. 시간이 끝나면 적힌 답이 그대로 제출돼요</p>
+  </section>
+  <section id="locked" class="screen" hidden>
+    <p class="big"><span id="lockMsg">집계 중</span><span class="dots"></span></p>
+    <p id="lockMine" class="sub"></p>
+  </section>
+  <section id="result" class="screen" hidden>
+    <p id="resNum" class="big">결과</p>
+    <p id="resMine" class="sub"></p>
+    <div id="resMark" class="mark wait">채점 중</div>
+  </section>
+</main>
+<script type="module" src="./answer.js"></script>
+</body>
+</html>
