@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rec-game 이동 중</title>
+<script>
+(function () {
+  var p = location.pathname.toLowerCase();
+  var base = '/rec-game/';
+  var to = /answer|답안|ans|phone|폰/.test(p) ? base + 'answer/' : base;
+  location.replace(to + location.search + location.hash);
+})();
+</script>
+<style>body{font-family:'Malgun Gothic',system-ui,sans-serif;background:#FFF8EC;color:#2B2118;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#B35A00;font-size:20px}</style>
+</head>
+<body>
+<p>주소가 바뀌었어요. 잠시 뒤 자동으로 이동해요.<br><a href="/rec-game/">발표 화면 열기</a> · <a href="/rec-game/answer/">조장 답안 열기</a></p>
+</body>
+</html>
