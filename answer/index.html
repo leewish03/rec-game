@@ -57,6 +57,8 @@ input:disabled{opacity:.6}
 #send{width:100%;min-height:62px;border:0;border-radius:20px;background:var(--brand);color:var(--brand-ink);font-size:24px;margin-top:10px;transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}
 #send:disabled{opacity:.6}
 .sent{font-size:15px;text-align:center;color:var(--ink-2);min-height:20px;margin:0;line-height:1.4}
+#switchTeam{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:15px;padding:4px 12px;min-height:36px}
+#switchHint{font-size:14px;color:var(--ink-2);text-align:center;margin:0}
 .sent.on{color:var(--ok)}.sent.bad{color:var(--bad)}
 .dots::after{content:'';animation:d 1.2s steps(4) infinite}
 @keyframes d{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
@@ -73,7 +75,7 @@ input:disabled{opacity:.6}
 </head>
 <body>
 <div class="wrap">
-<header><h1>골든벨 답안</h1><span id="teamTag">조 선택</span><span id="net" class="net bad" role="status" aria-live="polite">연결 중</span></header>
+<header><h1>골든벨 답안</h1><span id="teamTag">조 선택</span><button id="switchTeam" type="button" hidden>조 바꾸기</button><span id="net" class="net bad" role="status" aria-live="polite">연결 중</span></header>
 <div id="fatal" role="alert" hidden></div>
 <main>
   <section id="pick" class="screen" hidden>
@@ -93,6 +95,7 @@ input:disabled{opacity:.6}
     <p class="big">접속됨 ✓</p>
     <p id="waitMsg" class="sub" role="status" aria-live="polite">문제를 기다려요</p>
     <p class="sub">문제가 열리면 이 화면이 자동으로 바뀌어요</p>
+    <p id="switchHint" hidden>조를 바꾸려면 사회자에게 말해 주세요</p>
   </section>
   <section id="answer" class="screen" hidden>
     <div class="qhead"><p id="qNum" class="big">1번 문제</p><span class="clock" aria-label="남은 시간"><span id="sec">30</span><small>초</small></span></div>
